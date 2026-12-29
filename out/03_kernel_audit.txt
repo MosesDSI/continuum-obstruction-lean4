@@ -1,0 +1,9 @@
+﻿=== lake env lean AuditContinuum.lean
+ContinuumObstruction.Core: 273 constants, with axioms: 0
+ContinuumObstruction.QRat: 150 constants, with axioms: 0
+ContinuumObstruction.OrderedSetoidField: 214 constants, with axioms: 0
+ContinuumObstruction.QExt: 215 constants, with axioms: 0
+ContinuumObstruction.BrouwerianObstructions: 205 constants, with axioms: 0
+ContinuumObstruction.DiscreteResolution: 75 constants, with axioms: 0
+TOTAL: 1132 constants, with axioms: 0
+exit 0

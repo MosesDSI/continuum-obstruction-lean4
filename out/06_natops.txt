@@ -1,0 +1,22 @@
+﻿=== positive control: NatOpsControl (must flag sampleNatSub)
+== NatOpsControl: 1 declarations scanned, 0 allowed, 1 unallowed Nat sub/div/mod
+   HIT      NatOpsControl.sampleNatSub Nat-operator HSub.hSub
+exit 1
+=== ContinuumObstruction.Core, no --allow
+== ContinuumObstruction.Core: 273 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0
+=== ContinuumObstruction.QRat, no --allow
+== ContinuumObstruction.QRat: 150 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0
+=== ContinuumObstruction.OrderedSetoidField, no --allow
+== ContinuumObstruction.OrderedSetoidField: 214 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0
+=== ContinuumObstruction.QExt, no --allow
+== ContinuumObstruction.QExt: 215 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0
+=== ContinuumObstruction.BrouwerianObstructions, no --allow
+== ContinuumObstruction.BrouwerianObstructions: 205 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0
+=== ContinuumObstruction.DiscreteResolution, no --allow
+== ContinuumObstruction.DiscreteResolution: 75 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0

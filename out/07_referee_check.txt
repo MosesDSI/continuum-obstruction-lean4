@@ -1,0 +1,211 @@
+﻿=== lake env lean --trust=0 RefereeCheck.lean
+ContinuumObstruction.cauchy_trichotomy_implies_LPO : (∀ (x y : ContinuumObstruction.RegCauchy),
+    ContinuumObstruction.cauchyLt x y ∨ ContinuumObstruction.cauchyEq x y ∨ ContinuumObstruction.cauchyLt y x) →
+  ContinuumObstruction.LPO
+'ContinuumObstruction.cauchy_trichotomy_implies_LPO' does not depend on any axioms
+ContinuumObstruction.cauchy_order_decidable_implies_LPO : ∀
+  (ltBool : ContinuumObstruction.RegCauchy → ContinuumObstruction.RegCauchy → Bool),
+  (∀ (x y : ContinuumObstruction.RegCauchy), ltBool x y = true ↔ ContinuumObstruction.cauchyLt x y) →
+    ContinuumObstruction.LPO
+'ContinuumObstruction.cauchy_order_decidable_implies_LPO' does not depend on any axioms
+ContinuumObstruction.cauchy_le_total_implies_LLPO : (∀ (x y : ContinuumObstruction.RegCauchy),
+    ContinuumObstruction.cauchyLe x y ∨ ContinuumObstruction.cauchyLe y x) →
+  ContinuumObstruction.LLPO
+'ContinuumObstruction.cauchy_le_total_implies_LLPO' does not depend on any axioms
+ContinuumObstruction.ivt_implies_LLPO : (∀ (g : ContinuumObstruction.RegCauchy → ContinuumObstruction.RegCauchy),
+    ContinuumObstruction.IsTwoLipschitz g →
+      ContinuumObstruction.cauchyLt (g ContinuumObstruction.cauchyNegOne) ContinuumObstruction.cauchyZero →
+        ContinuumObstruction.cauchyLt ContinuumObstruction.cauchyZero (g ContinuumObstruction.cauchyOne) →
+          ∃ r, ContinuumObstruction.cauchyEq (g r) ContinuumObstruction.cauchyZero) →
+  ContinuumObstruction.LLPO
+'ContinuumObstruction.ivt_implies_LLPO' does not depend on any axioms
+ContinuumObstruction.lub_completeness_implies_WLPO : (∀ (S : ContinuumObstruction.RegCauchy → Prop),
+    (∃ x, S x) →
+      (∃ u, ∀ (x : ContinuumObstruction.RegCauchy), S x → ContinuumObstruction.cauchyLe x u) →
+        ∃ s,
+          (∀ (x : ContinuumObstruction.RegCauchy), S x → ContinuumObstruction.cauchyLe x s) ∧
+            ∀ (u : ContinuumObstruction.RegCauchy),
+              (∀ (x : ContinuumObstruction.RegCauchy), S x → ContinuumObstruction.cauchyLe x u) →
+                ContinuumObstruction.cauchyLe s u) →
+  ContinuumObstruction.WLPO
+'ContinuumObstruction.lub_completeness_implies_WLPO' does not depend on any axioms
+@ContinuumObstruction.rational_measurement_gap : ∀ {d : Nat} (hd : ContinuumObstruction.NoRatSqrt d)
+  (r : ContinuumObstruction.QRat),
+  r.pos →
+    ContinuumObstruction.QRatField.le r (ContinuumObstruction.QRat.ofNat d) →
+      let K := ContinuumObstruction.QExt ContinuumObstruction.QRatField d ⋯;
+      have s := ContinuumObstruction.ExtPair.gen ContinuumObstruction.QRatField;
+      have floorQ := (ContinuumObstruction.QRat.ofNat (2 * d * (r.den * r.den))).inv;
+      K.lt (K.ofQRat floorQ) (K.sub s (K.ofQRat r)) ∨ K.lt (K.ofQRat floorQ) (K.sub (K.ofQRat r) s)
+'ContinuumObstruction.rational_measurement_gap' does not depend on any axioms
+ContinuumObstruction.field_cut_open : ∀ (F : ContinuumObstruction.OrderedSetoidField) {d : Nat},
+  F.NoFieldSqrt d →
+    F.lt (ContinuumObstruction.cutPoly F d F.one) F.zero ∧
+      F.lt F.zero (ContinuumObstruction.cutPoly F d (F.ofNat d)) ∧
+        ∀ (x : F.K), ¬F.eq (ContinuumObstruction.cutPoly F d x) F.zero
+'ContinuumObstruction.field_cut_open' does not depend on any axioms
+@ContinuumObstruction.qext_cut_resolved : ∀ {d : Nat} (hnd : ContinuumObstruction.QRatField.NoFieldSqrt d),
+  (ContinuumObstruction.QExt ContinuumObstruction.QRatField d hnd).eq
+    (ContinuumObstruction.cutPoly (ContinuumObstruction.QExt ContinuumObstruction.QRatField d hnd) d
+      (ContinuumObstruction.ExtPair.gen ContinuumObstruction.QRatField))
+    (ContinuumObstruction.QExt ContinuumObstruction.QRatField d hnd).zero
+'ContinuumObstruction.qext_cut_resolved' does not depend on any axioms
+@ContinuumObstruction.qext_second_cut_still_open : ∀ {d1 d2 : Nat} (h1 : ContinuumObstruction.QRatField.NoFieldSqrt d1),
+  ContinuumObstruction.QRatField.NoFieldSqrt d2 →
+    ContinuumObstruction.QRatField.NoFieldSqrt (d1 * d2) →
+      have K1 := ContinuumObstruction.QExt ContinuumObstruction.QRatField d1 h1;
+      K1.lt (ContinuumObstruction.cutPoly K1 d2 K1.one) K1.zero ∧
+        K1.lt K1.zero (ContinuumObstruction.cutPoly K1 d2 (K1.ofNat d2)) ∧
+          ∀ (x : K1.K), ¬K1.eq (ContinuumObstruction.cutPoly K1 d2 x) K1.zero
+'ContinuumObstruction.qext_second_cut_still_open' does not depend on any axioms
+ContinuumObstruction.extPair_norm_mul : ∀ (F : ContinuumObstruction.OrderedSetoidField) (d : Nat)
+  (x y : ContinuumObstruction.ExtPair F.K),
+  F.eq (ContinuumObstruction.ExtPair.norm F d (ContinuumObstruction.ExtPair.mul F d x y))
+    (F.mul (ContinuumObstruction.ExtPair.norm F d x) (ContinuumObstruction.ExtPair.norm F d y))
+'ContinuumObstruction.extPair_norm_mul' does not depend on any axioms
+@ContinuumObstruction.pell_contraction_conserves_norm : ∀ {d u v : Nat}
+  (hnd : ContinuumObstruction.QRatField.NoFieldSqrt d),
+  ContinuumObstruction.NatLt 1 u →
+    ContinuumObstruction.NatLt 0 v →
+      u * u = d * (v * v) + 1 →
+        let K := ContinuumObstruction.QExt ContinuumObstruction.QRatField d hnd;
+        have eps := { u := ContinuumObstruction.QRat.ofNat u, v := ContinuumObstruction.QRat.ofNat v };
+        have epsBar := ContinuumObstruction.ExtPair.conj ContinuumObstruction.QRatField eps;
+        (∀ (n : Nat),
+            ContinuumObstruction.QRat.eq
+              (ContinuumObstruction.ExtPair.norm ContinuumObstruction.QRatField d
+                (ContinuumObstruction.extPow ContinuumObstruction.QRatField d epsBar n))
+              ContinuumObstruction.QRat.one) ∧
+          (∀ (n : Nat),
+              K.eq
+                (K.mul (ContinuumObstruction.extPow ContinuumObstruction.QRatField d eps n)
+                  (ContinuumObstruction.extPow ContinuumObstruction.QRatField d epsBar n))
+                K.one) ∧
+            (∀ (n : Nat), K.Pos (ContinuumObstruction.extPow ContinuumObstruction.QRatField d epsBar n)) ∧
+              (∀ (n : Nat),
+                  K.lt (ContinuumObstruction.extPow ContinuumObstruction.QRatField d epsBar (n + 1))
+                    (ContinuumObstruction.extPow ContinuumObstruction.QRatField d epsBar n)) ∧
+                ∀ (n : Nat),
+                  K.lt (ContinuumObstruction.extPow ContinuumObstruction.QRatField d epsBar (n + 1))
+                    (K.ofQRat (ContinuumObstruction.invPow2 (n + 1)))
+'ContinuumObstruction.pell_contraction_conserves_norm' does not depend on any axioms
+ContinuumObstruction.pell_30_contraction_conserves_norm : let K :=
+  ContinuumObstruction.QExt ContinuumObstruction.QRatField 30 ⋯;
+have eps := { u := ContinuumObstruction.QRat.ofNat 11, v := ContinuumObstruction.QRat.ofNat 2 };
+have epsBar := ContinuumObstruction.ExtPair.conj ContinuumObstruction.QRatField eps;
+(∀ (n : Nat),
+    ContinuumObstruction.QRat.eq
+      (ContinuumObstruction.ExtPair.norm ContinuumObstruction.QRatField 30
+        (ContinuumObstruction.extPow ContinuumObstruction.QRatField 30 epsBar n))
+      ContinuumObstruction.QRat.one) ∧
+  (∀ (n : Nat),
+      K.eq
+        (K.mul (ContinuumObstruction.extPow ContinuumObstruction.QRatField 30 eps n)
+          (ContinuumObstruction.extPow ContinuumObstruction.QRatField 30 epsBar n))
+        K.one) ∧
+    (∀ (n : Nat), K.Pos (ContinuumObstruction.extPow ContinuumObstruction.QRatField 30 epsBar n)) ∧
+      (∀ (n : Nat),
+          K.lt (ContinuumObstruction.extPow ContinuumObstruction.QRatField 30 epsBar (n + 1))
+            (ContinuumObstruction.extPow ContinuumObstruction.QRatField 30 epsBar n)) ∧
+        ∀ (n : Nat),
+          K.lt (ContinuumObstruction.extPow ContinuumObstruction.QRatField 30 epsBar (n + 1))
+            (K.ofQRat (ContinuumObstruction.invPow2 (n + 1)))
+'ContinuumObstruction.pell_30_contraction_conserves_norm' does not depend on any axioms
+ContinuumObstruction.pell_33_contraction_conserves_norm : let K :=
+  ContinuumObstruction.QExt ContinuumObstruction.QRatField 33 ⋯;
+have eps := { u := ContinuumObstruction.QRat.ofNat 23, v := ContinuumObstruction.QRat.ofNat 4 };
+have epsBar := ContinuumObstruction.ExtPair.conj ContinuumObstruction.QRatField eps;
+(∀ (n : Nat),
+    ContinuumObstruction.QRat.eq
+      (ContinuumObstruction.ExtPair.norm ContinuumObstruction.QRatField 33
+        (ContinuumObstruction.extPow ContinuumObstruction.QRatField 33 epsBar n))
+      ContinuumObstruction.QRat.one) ∧
+  (∀ (n : Nat),
+      K.eq
+        (K.mul (ContinuumObstruction.extPow ContinuumObstruction.QRatField 33 eps n)
+          (ContinuumObstruction.extPow ContinuumObstruction.QRatField 33 epsBar n))
+        K.one) ∧
+    (∀ (n : Nat), K.Pos (ContinuumObstruction.extPow ContinuumObstruction.QRatField 33 epsBar n)) ∧
+      (∀ (n : Nat),
+          K.lt (ContinuumObstruction.extPow ContinuumObstruction.QRatField 33 epsBar (n + 1))
+            (ContinuumObstruction.extPow ContinuumObstruction.QRatField 33 epsBar n)) ∧
+        ∀ (n : Nat),
+          K.lt (ContinuumObstruction.extPow ContinuumObstruction.QRatField 33 epsBar (n + 1))
+            (K.ofQRat (ContinuumObstruction.invPow2 (n + 1)))
+'ContinuumObstruction.pell_33_contraction_conserves_norm' does not depend on any axioms
+ContinuumObstruction.pell_110_contraction_conserves_norm : let K :=
+  ContinuumObstruction.QExt ContinuumObstruction.QRatField 110 ⋯;
+have eps := { u := ContinuumObstruction.QRat.ofNat 21, v := ContinuumObstruction.QRat.ofNat 2 };
+have epsBar := ContinuumObstruction.ExtPair.conj ContinuumObstruction.QRatField eps;
+(∀ (n : Nat),
+    ContinuumObstruction.QRat.eq
+      (ContinuumObstruction.ExtPair.norm ContinuumObstruction.QRatField 110
+        (ContinuumObstruction.extPow ContinuumObstruction.QRatField 110 epsBar n))
+      ContinuumObstruction.QRat.one) ∧
+  (∀ (n : Nat),
+      K.eq
+        (K.mul (ContinuumObstruction.extPow ContinuumObstruction.QRatField 110 eps n)
+          (ContinuumObstruction.extPow ContinuumObstruction.QRatField 110 epsBar n))
+        K.one) ∧
+    (∀ (n : Nat), K.Pos (ContinuumObstruction.extPow ContinuumObstruction.QRatField 110 epsBar n)) ∧
+      (∀ (n : Nat),
+          K.lt (ContinuumObstruction.extPow ContinuumObstruction.QRatField 110 epsBar (n + 1))
+            (ContinuumObstruction.extPow ContinuumObstruction.QRatField 110 epsBar n)) ∧
+        ∀ (n : Nat),
+          K.lt (ContinuumObstruction.extPow ContinuumObstruction.QRatField 110 epsBar (n + 1))
+            (K.ofQRat (ContinuumObstruction.invPow2 (n + 1)))
+'ContinuumObstruction.pell_110_contraction_conserves_norm' does not depend on any axioms
+ContinuumObstruction.pell_2_contraction_conserves_norm : let K :=
+  ContinuumObstruction.QExt ContinuumObstruction.QRatField 2 ⋯;
+have eps := { u := ContinuumObstruction.QRat.ofNat 3, v := ContinuumObstruction.QRat.ofNat 2 };
+have epsBar := ContinuumObstruction.ExtPair.conj ContinuumObstruction.QRatField eps;
+(∀ (n : Nat),
+    ContinuumObstruction.QRat.eq
+      (ContinuumObstruction.ExtPair.norm ContinuumObstruction.QRatField 2
+        (ContinuumObstruction.extPow ContinuumObstruction.QRatField 2 epsBar n))
+      ContinuumObstruction.QRat.one) ∧
+  (∀ (n : Nat),
+      K.eq
+        (K.mul (ContinuumObstruction.extPow ContinuumObstruction.QRatField 2 eps n)
+          (ContinuumObstruction.extPow ContinuumObstruction.QRatField 2 epsBar n))
+        K.one) ∧
+    (∀ (n : Nat), K.Pos (ContinuumObstruction.extPow ContinuumObstruction.QRatField 2 epsBar n)) ∧
+      (∀ (n : Nat),
+          K.lt (ContinuumObstruction.extPow ContinuumObstruction.QRatField 2 epsBar (n + 1))
+            (ContinuumObstruction.extPow ContinuumObstruction.QRatField 2 epsBar n)) ∧
+        ∀ (n : Nat),
+          K.lt (ContinuumObstruction.extPow ContinuumObstruction.QRatField 2 epsBar (n + 1))
+            (K.ofQRat (ContinuumObstruction.invPow2 (n + 1)))
+'ContinuumObstruction.pell_2_contraction_conserves_norm' does not depend on any axioms
+ContinuumObstruction.continuum_obstruction_vs_discrete_resolution : let K30 :=
+  ContinuumObstruction.QExt ContinuumObstruction.QRatField 30 ⋯;
+((∀ (x y : ContinuumObstruction.RegCauchy),
+      ContinuumObstruction.cauchyLt x y ∨ ContinuumObstruction.cauchyEq x y ∨ ContinuumObstruction.cauchyLt y x) →
+    ContinuumObstruction.LPO) ∧
+  ((∀ (g : ContinuumObstruction.RegCauchy → ContinuumObstruction.RegCauchy),
+        ContinuumObstruction.IsTwoLipschitz g →
+          ContinuumObstruction.cauchyLt (g ContinuumObstruction.cauchyNegOne) ContinuumObstruction.cauchyZero →
+            ContinuumObstruction.cauchyLt ContinuumObstruction.cauchyZero (g ContinuumObstruction.cauchyOne) →
+              ∃ r, ContinuumObstruction.cauchyEq (g r) ContinuumObstruction.cauchyZero) →
+      ContinuumObstruction.LLPO) ∧
+    ((∀ (S : ContinuumObstruction.RegCauchy → Prop),
+          (∃ x, S x) →
+            (∃ u, ∀ (x : ContinuumObstruction.RegCauchy), S x → ContinuumObstruction.cauchyLe x u) →
+              ∃ s,
+                (∀ (x : ContinuumObstruction.RegCauchy), S x → ContinuumObstruction.cauchyLe x s) ∧
+                  ∀ (u : ContinuumObstruction.RegCauchy),
+                    (∀ (x : ContinuumObstruction.RegCauchy), S x → ContinuumObstruction.cauchyLe x u) →
+                      ContinuumObstruction.cauchyLe s u) →
+        ContinuumObstruction.WLPO) ∧
+      (∀ (x y : K30.K), K30.ltBool x y = true ↔ K30.lt x y) ∧
+        K30.eq (ContinuumObstruction.cutPoly K30 30 (ContinuumObstruction.ExtPair.gen ContinuumObstruction.QRatField))
+            K30.zero ∧
+          ∀ (r : ContinuumObstruction.QRat),
+            r.pos →
+              ContinuumObstruction.QRatField.le r (ContinuumObstruction.QRat.ofNat 30) →
+                K30.lt (K30.ofQRat (ContinuumObstruction.QRat.ofNat (2 * 30 * (r.den * r.den))).inv)
+                    (K30.sub (ContinuumObstruction.ExtPair.gen ContinuumObstruction.QRatField) (K30.ofQRat r)) ∨
+                  K30.lt (K30.ofQRat (ContinuumObstruction.QRat.ofNat (2 * 30 * (r.den * r.den))).inv)
+                    (K30.sub (K30.ofQRat r) (ContinuumObstruction.ExtPair.gen ContinuumObstruction.QRatField))
+'ContinuumObstruction.continuum_obstruction_vs_discrete_resolution' does not depend on any axioms
+exit 0

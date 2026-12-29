@@ -1,0 +1,12 @@
+﻿=== lake env lean ContinuumObstruction\Core.lean
+exit 0
+=== lake env lean ContinuumObstruction\QRat.lean
+exit 0
+=== lake env lean ContinuumObstruction\OrderedSetoidField.lean
+exit 0
+=== lake env lean ContinuumObstruction\QExt.lean
+exit 0
+=== lake env lean ContinuumObstruction\BrouwerianObstructions.lean
+exit 0
+=== lake env lean ContinuumObstruction\DiscreteResolution.lean
+exit 0

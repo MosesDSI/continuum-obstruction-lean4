@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: "Continuum Obstructions vs. Discrete Resolution in Zero-Axiom Lean 4"
+message: "If you reference this Lean 4 formalization or its 8-gate zero-axiom verification bundle, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Pearson"
+    given-names: "Jonathon"
+    alias: "MosesDSI"
+repository-code: "https://github.com/MosesDSI/continuum-obstruction-lean4"
+license: MIT
+version: "4.0.0"
+date-released: "2026-12-29"
+keywords:
+  - lean4
+  - zero-axiom
+  - constructive-mathematics
+  - brouwerian-counterexamples
+  - lpo
+  - llpo
+  - wlpo
+  - ordered-fields
+  - pell-equation
+  - measurement-gap
+abstract: >-
+  A self-contained, zero-Mathlib, zero-axiom Lean 4 (v4.33.1) formalization
+  putting continuous-first assumptions directly through zero-axiom, zero-Quot,
+  zero-transitive-NatOps restrictions (1,132 target constants, 1,267 total
+  transitive closure including 135 Init constants across strictly 5 Init
+  modules, 0 axioms, 0 transitive NatOps). Proves at true 0 axioms that Cauchy
+  total-order trichotomy and Boolean order decidability imply LPO, Cauchy
+  <= linearity and the 2-Lipschitz Intermediate Value Theorem imply LLPO, and
+  Dedekind Least Upper Bound completeness implies WLPO — contrasted side by side
+  with zero-axiom discrete resolutions in QExt: an exact 1/(2 d b^2) rational
+  measurement-gap floor, discrete polynomial cut resolution, and exact norm-1
+  Pell unit contraction without equilibrium instantiated on Wave-Trap generators
+  d = 30 (11,2), d = 33 (23,4), d = 110 (21,2), and benchmark d = 2 (3,2).

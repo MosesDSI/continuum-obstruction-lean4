@@ -1,0 +1,18 @@
+name = "VerifyContinuumObstruction"
+version = "0.1.0"
+defaultTargets = ["ContinuumObstruction"]
+
+[[lean_lib]]
+name = "ContinuumObstruction"
+roots = [
+  "ContinuumObstruction.Core",
+  "ContinuumObstruction.QRat",
+  "ContinuumObstruction.OrderedSetoidField",
+  "ContinuumObstruction.QExt",
+  "ContinuumObstruction.BrouwerianObstructions",
+  "ContinuumObstruction.DiscreteResolution"
+]
+
+[[lean_lib]]
+name = "NatOpsControl"
+roots = ["NatOpsControl"]

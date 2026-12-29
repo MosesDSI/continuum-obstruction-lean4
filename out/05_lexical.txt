@@ -1,0 +1,16 @@
+﻿=== zero_axiom_hygiene.py --selftest
+selftest: PASS (14 hits, 14 expected)
+exit 0
+=== zero_axiom_hygiene.py on ContinuumObstruction (6 modules) + audit/referee files
+== ContinuumObstruction\Core.lean: FORBIDDEN=0 MACRO=0 REVIEW=0
+== ContinuumObstruction\QRat.lean: FORBIDDEN=0 MACRO=0 REVIEW=0
+== ContinuumObstruction\OrderedSetoidField.lean: FORBIDDEN=0 MACRO=0 REVIEW=0
+== ContinuumObstruction\QExt.lean: FORBIDDEN=0 MACRO=0 REVIEW=0
+== ContinuumObstruction\BrouwerianObstructions.lean: FORBIDDEN=0 MACRO=0 REVIEW=0
+== ContinuumObstruction\DiscreteResolution.lean: FORBIDDEN=0 MACRO=0 REVIEW=0
+== AuditContinuum.lean: FORBIDDEN=0 MACRO=0 REVIEW=0
+== RefereeCheck.lean: FORBIDDEN=0 MACRO=0 REVIEW=0
+== AuditControl.lean: FORBIDDEN=2 MACRO=0 REVIEW=0
+   FORBIDDEN L6    [Classical] for n in [`Classical.em, `funext, `Nat.add_right_cancel] do
+   FORBIDDEN L6    [funext] for n in [`Classical.em, `funext, `Nat.add_right_cancel] do
+exit 1
