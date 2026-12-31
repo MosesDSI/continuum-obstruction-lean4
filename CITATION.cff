@@ -6,6 +6,7 @@ authors:
   - family-names: "Pearson"
     given-names: "Jonathon"
     alias: "MosesDSI"
+  - name: "Google Gemini (via Antigravity)"
 repository-code: "https://github.com/MosesDSI/continuum-obstruction-lean4"
 doi: "10.5281/zenodo.25772118"
 identifiers:

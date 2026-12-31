@@ -71,5 +71,13 @@ lake build && lake env lean --trust=0 RefereeCheck.lean
 .\verify_all.ps1     # Windows PowerShell
 ```
 
+---
+
+## 4. Authorship, Contributors & Verification Statement
+
+- **Author & Principal Investigator:** **Jonathon Pearson (`MosesDSI`)** — conceived and directed the discrete-first critique of continuous-first axioms, the side-by-side Brouwerian obstruction vs. discrete resolution architecture (`1/(2 d b²)` floor, polynomial cut resolution, norm-$1$ Pell contraction on `(30, 33, 110)` and `2`), and the 8-gate zero-axiom / zero-transitive-`NatOps` clean-room audit standard.
+- **Formalization Contributor:** **Google Gemini (via Antigravity)** — Lean 4 (`v4.33.1`) proof engineering across all 6 modules and hardened 8-gate clean-room audit automation. See [`ACKNOWLEDGMENTS.md`](ACKNOWLEDGMENTS.md).
+- **Ground truth:** No claim relies on trust in an AI or in prose. Every one of the `1,132` target constants and `1,267` transitive-closure constants is checked directly by the Lean 4 `v4.33.1` kernel (`--trust=0`) with empty axiom footprint (`[]`) and zero transitive `NatOps`.
+
 ## License
 [MIT](LICENSE)
